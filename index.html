@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wakey Jakey — the AI alarm that actually wakes you up</title>
+  <meta name="description" content="An iOS AI voice alarm. Jakey reads your day and gets you moving — and actually wakes you up, even on silent, even force-quit. Built in public, from zero, in 30 days. Join the waitlist." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Wakey Jakey — the AI alarm that actually wakes you up" />
+  <meta property="og:description" content="Jakey reads your day and gets you moving. Built in public, from zero, in 30 days. Join the waitlist." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: GT Cinetype self-hosted (in styles.css); Space Grotesk + Shantell Sans via Google Fonts (OFL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Shantell+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="#top"><span class="dot" aria-hidden="true"></span>Wakey&nbsp;Jakey</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#bet">the bet</a>
+        <a href="#how">how it works</a>
+        <span class="chip header-chip" aria-hidden="true">
+          <span class="pip"></span>Day <b data-bet="day">1</b>/30 · <b data-bet="subs">0</b>/1000
+        </span>
+        <a href="#waitlist" class="nav-cta btn btn-primary" style="padding:.55em 1em;font-size:var(--fs-sm)">join waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="hand eyebrow">morning. let's go.</span>
+        <h1>
+          The alarm that
+          <span class="underline-wrap">actually wakes you up<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path class="mark" d="M2 8 C 60 2, 120 11, 180 5 S 280 3, 298 7" /></svg></span>.
+        </h1>
+        <p class="lead">Jakey reads your day — calendar, todos, weather, the one thing that matters — and gives you a first move. Then he gets you up and won't quit. An iOS voice alarm built on AlarmKit, so it fires through silent mode, Focus, and force-quit. <strong>No backup alarm needed.</strong></p>
+
+        <!-- hear Jakey -->
+        <div class="voice" id="voice">
+          <button class="btn btn-secondary" id="hearBtn" aria-pressed="false" style="padding:.6em .9em">▶ hear Jakey</button>
+          <div class="wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="meta" id="voiceMeta">his voice is in the works</span>
+        </div>
+
+        <!-- waitlist -->
+        <div class="hero-cta" id="waitlist">
+          <form class="waitlist" id="waitlistForm" novalidate>
+            <label for="email" class="visually-hidden" style="position:absolute;left:-9999px">Email address</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+            <button type="submit" class="btn btn-primary">join the waitlist →</button>
+          </form>
+          <p class="form-note">Lock the founding price and a launch-day invite. No spam — just the build and the day it ships.</p>
+          <p class="form-ok" id="formOk">you're on the list. ✎ see you at 6am.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap"><div class="divider"></div></div>
+
+    <!-- ===================== THE BET (signature) ===================== -->
+    <section class="bet reveal" id="bet">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="label">The bet · build in public</span>
+          <h2>1000 subscribers in 30 days — for an app that <span class="grad-text">doesn't exist yet</span>.</h2>
+        </div>
+        <p>No code, no character voice, no App Store page on day one. I'm building the whole thing live, every morning, and you're watching whether I hit the number or miss it on camera. Either way it's real.</p>
+
+        <div class="scoreboard">
+          <div class="score">
+            <span class="num"><span data-count="day" data-pad="2">1</span><span class="of"> / 30</span></span>
+            <span class="cap">days into the bet</span>
+          </div>
+          <div class="score">
+            <span class="num"><span data-count="subs" data-pad="3">0</span><span class="of"> / 1000</span></span>
+            <span class="cap">subscribers so far</span>
+          </div>
+        </div>
+
+        <div class="progress">
+          <div class="track"><div class="fill" id="betFill"></div></div>
+          <div class="legend"><span>0</span><span>the number → 1000</span></div>
+        </div>
+
+        <p class="bet aside">watch me build it live, every morning ⤵</p>
+      </div>
+    </section>
+
+    <!-- ===================== WHY DIFFERENT ===================== -->
+    <section id="why">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="label">Why it's different</span>
+          <h2>Three things every other alarm gets wrong.</h2>
+        </div>
+        <div class="claims">
+          <div class="claim reveal">
+            <span class="idx">01</span>
+            <div>
+              <h3>It actually wakes you up.</h3>
+              <p>Most AI alarms lean on notifications and background hacks the OS is free to drop — so they "rarely go off." Wakey Jakey is built on AlarmKit: a real system alarm that breaks through the silent switch, Focus/DND, a force-quit, and no network.</p>
+              <span class="tag">✓ fires on silent · ✓ force-quit · ✓ offline</span>
+            </div>
+          </div>
+          <div class="claim reveal">
+            <span class="idx">02</span>
+            <div>
+              <h3>Jakey is a character, not a clone.</h3>
+              <p>No celebrity voice clones, no legal grey area. Jakey is one original, ownable voice with a personality — the part a copycat can't lift, and the reason you'd actually want to hear him at 6am.</p>
+              <span class="tag">✓ original voice, always</span>
+            </div>
+          </div>
+          <div class="claim reveal">
+            <span class="idx">03</span>
+            <div>
+              <h3>A coach, not a newsreader.</h3>
+              <p>He doesn't just read your calendar. He pulls your day together — todos, weather, your goals — proposes one concrete first move ("go for a light jog"), then escalates with volume, vibration and flashlight until you're genuinely up.</p>
+              <span class="tag">✓ one goal-linked first move</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section id="how" class="bet">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="label">How it works</span>
+          <h2>Set it once. Wake up to your day.</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><div><h3>Set your alarm and keep the Jakey voice.</h3><p>6:30am, daily, whatever you need. One alarm, set once.</p></div></div>
+          <div class="step reveal"><div><h3>The night before, Jakey writes your briefing.</h3><p>A 60–90s script from your calendar, todos, weather and goals — generated and cached on your phone, so it works even offline.</p></div></div>
+          <div class="step reveal"><div><h3>At 6:30 it fires. You tap. Jakey gets you up.</h3><p>The system alarm breaks through everything. Tap to open and Jakey plays your briefing, hands you a first move, and escalates until you're out of bed.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PAIN ===================== -->
+    <section class="pain reveal">
+      <div class="wrap">
+        <span class="label" style="color:var(--amber)">The 6am problem</span>
+        <p class="big">You set three alarms. You slept through all three. You're not lazy — your alarm is boring, and your brain learned to ignore it.</p>
+        <span class="turn">so I'm building one your brain can't tune out.</span>
+      </div>
+    </section>
+
+    <!-- ===================== FOUNDING MEMBER ===================== -->
+    <section class="founding" id="founding">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="label">Founding members</span>
+          <h2>Get in before day one.</h2>
+        </div>
+        <div class="founding-grid">
+          <ul class="perks reveal">
+            <li><span class="ck">✓</span><span>Locked founding price, for life — before it ever hits the App Store.</span></li>
+            <li><span class="ck">✓</span><span>First TestFlight invite the moment the alarm reliably fires.</span></li>
+            <li><span class="ck">✓</span><span>A say in Jakey — his voice, his tone, what he says at 6am.</span></li>
+            <li><span class="ck">✓</span><span>Your name in the credits of the build-in-public launch.</span></li>
+          </ul>
+          <div class="price-card reveal">
+            <span class="label">Founding access</span>
+            <div class="price" style="margin-top:.3em">$<span data-config="foundingPrice">29</span><small>/year · for life</small></div>
+            <div class="strike">$59/yr at launch</div>
+            <a href="#" class="btn btn-primary" id="preorderBtn">reserve founding access →</a>
+            <p class="fine">Fully refundable until launch. You're reserving a price, not a finished app — it's being built in the open right now.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HONESTY / BUILD IN PUBLIC ===================== -->
+    <section class="honesty reveal" id="follow">
+      <div class="wrap">
+        <span class="label">Build in public</span>
+        <p class="big">There's no finished app to show you. <span class="grad-text">That's the whole point.</span></p>
+        <p style="margin-inline:auto;color:var(--fg-soft)">I build it live every morning — the wins, the things that break, the honest bet status. Come build it with me, or just co-work alongside.</p>
+        <div class="links">
+          <a class="btn btn-secondary" data-link="stream" href="#">watch the morning build →</a>
+          <a class="btn btn-ghost" data-link="ig" href="#">follow the clips</a>
+          <a class="btn btn-primary" href="#waitlist">join the waitlist</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="bbh"><span class="dot" aria-hidden="true"></span>A <strong>By Better Human</strong> project</span>
+      <span class="trust">Original Jakey voice. Your data stays yours — we name every AI provider and ask first.</span>
+      <span>© <span id="year">2026</span> Wakey Jakey</span>
+      <p class="legal">Wakey Jakey is in active development and not yet available on the App Store. iOS 26+ at launch. Reliability claims describe the AlarmKit-based architecture being built; nothing here is a guarantee of a shipped feature. Founding reservations are fully refundable until launch.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
