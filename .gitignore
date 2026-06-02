@@ -1,7 +1,2 @@
-# BBH-licensed commercial fonts — do not publish to a public repo.
-# Self-host OFL alternatives or keep these local only. CSS falls back to
-# SF Mono / ui-monospace when absent (see styles.css :root --f-mono).
-assets/fonts/
-
 # OS / editor cruft
 .DS_Store
